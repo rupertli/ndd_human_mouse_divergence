@@ -203,7 +203,12 @@ The browser loads the catalog and metadata once, then fetches the selected
 gene's profile/network batch and caches it for the session. Selecting another
 gene in the same batch requires no additional fetch. Only the selected gene's
 rows are rendered. Batching replaces thousands of per-gene files without
-removing brain-structure filters or aggregating any sample values. Gene lookup ignores
+removing brain-structure filters or aggregating any sample values.
+The Brain structure selector has three presets: All, Cerebral Cortex
+(DFC, VFC, OFC, MFC, M1C, S1C, A1C, V1C, IPC, ITC, STC), and Cerebellum
+(CBC and CB, excluding URL). Group 1 and group 2 selection controls are removed;
+both group filters always use All. Group-based coloring remains available.
+Gene lookup ignores
 case; `brainspan.html?gene=GRIN2A&scoutTheme=dark` supports direct links.
 After replacing per-gene exports with batches, hard-refresh an already-open page
 (Ctrl+F5) to load the new HTML and versioned JavaScript modules.

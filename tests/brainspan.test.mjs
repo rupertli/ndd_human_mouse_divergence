@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { parseCSV } from "../docs/scripts/explorer-model.mjs";
-import { selectGeneData, prepareSamples, profilePoints, filterPoints, smoothProfile, driverNetwork, toCSV } from "../docs/scripts/brainspan-model.mjs";
+import { regionStructures, selectGeneData, prepareSamples, profilePoints, filterPoints, smoothProfile, driverNetwork, toCSV } from "../docs/scripts/brainspan-model.mjs";
 
 const root = new URL("../docs/data/BrainSpan_NDD/", import.meta.url);
 const csv = async file => parseCSV(await readFile(new URL(file, root), "utf8"));
@@ -31,6 +31,21 @@ test("region filters intersect, All overrides, empty selections and age boundari
   assert.equal(filterPoints(points, { start: 10, end: 30, regions: { ...all, structure_group1: [] } }).length, 0);
   assert.equal(filterPoints(points, { start: 40, end: 50, regions: all }).length, 0);
   assert.throws(() => filterPoints(points, { start: 30, end: 10, regions: all }), /valid positive age/);
+});
+
+test("region presets select exactly the 11 requested cortical structures or CBC/CB, while All retains every sample", async () => {
+  const samples = prepareSamples(await csv("samples.csv"));
+  const selected = region => filterPoints(samples, {
+    start: 1, end: 20000,
+    regions: { structure_acronym: regionStructures(region), structure_group1: ["All"], structure_group2: ["All"] },
+  });
+  const cortex = ["DFC", "VFC", "OFC", "MFC", "M1C", "S1C", "A1C", "V1C", "IPC", "ITC", "STC"];
+  assert.deepEqual([...new Set(selected("Cerebral Cortex").map(p => p.structure_acronym))].sort(), cortex.sort());
+  assert.equal(selected("Cerebral Cortex").length, samples.filter(p => cortex.includes(p.structure_acronym)).length);
+  assert.deepEqual([...new Set(selected("Cerebellum").map(p => p.structure_acronym))].sort(), ["CB", "CBC"]);
+  assert.equal(selected("Cerebellum").length, samples.filter(p => ["CB", "CBC"].includes(p.structure_acronym)).length);
+  assert.equal(selected("All").length, samples.length);
+  assert.throws(() => regionStructures("Unknown"), /Unknown brain region/);
 });
 
 test("local regression recovers a quadratic in log age and handles sparse or repeated-age samples", () => {

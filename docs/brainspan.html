@@ -14,7 +14,7 @@
   </script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="brainspan.css">
-  <script type="module" src="scripts/brainspan-explorer.mjs?v=2"></script>
+  <script type="module" src="scripts/brainspan-explorer.mjs?v=4"></script>
 </head>
 <body>
   <main>
@@ -41,10 +41,8 @@
       <aside class="card" aria-label="Pattern plot options">
         <h2>Plot options</h2>
         <fieldset id="filters" disabled>
-          <label>Brain structure<select id="structure_acronym" multiple size="5" aria-describedby="filter-help"></select></label>
-          <label>Brain structure group 1<select id="structure_group1" multiple size="5"></select></label>
-          <label>Brain structure group 2<select id="structure_group2" multiple size="5"></select></label>
-          <p id="filter-help" class="hint">Use Ctrl/Cmd to select multiple regions. “All” overrides other selections; no selection shows no samples. All three region filters apply together.</p>
+          <label>Brain structure<select id="structure_acronym" aria-describedby="region-help"><option>All</option><option>Cerebral Cortex</option><option>Cerebellum</option></select></label>
+          <p id="region-help" class="hint">Cerebral Cortex includes DFC, VFC, OFC, MFC, M1C, S1C, A1C, V1C, IPC, ITC, and STC. Cerebellum includes CBC and CB, not URL.</p>
           <div class="chart-controls">
             <label>Start age (days)<input id="start" type="number" min="1" step="any" required></label>
             <label>End age (days)<input id="end" type="number" min="1" step="any" required></label>

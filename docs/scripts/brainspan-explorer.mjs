@@ -1,5 +1,5 @@
 import { parseCSV, resolveGene } from "./explorer-model.mjs";
-import { STAGES, REGION_FIELDS, selectGeneData, prepareSamples, profilePoints, filterPoints, smoothProfile, driverNetwork, toCSV } from "./brainspan-model.mjs?v=2";
+import { STAGES, REGION_FIELDS, regionStructures, selectGeneData, prepareSamples, profilePoints, filterPoints, smoothProfile, driverNetwork, toCSV } from "./brainspan-model.mjs?v=3";
 
 const $ = id => document.getElementById(id);
 const root = new URL("../data/BrainSpan_NDD/", import.meta.url);
@@ -104,7 +104,11 @@ function renderPattern() {
     return;
   }
   const start = Number($("start").value), end = Number($("end").value);
-  const regions = Object.fromEntries(REGION_FIELDS.map(field => [field, [...$(field).selectedOptions].map(o => o.value)]));
+  const regions = {
+    structure_acronym: regionStructures($("structure_acronym").value),
+    structure_group1: ["All"],
+    structure_group2: ["All"],
+  };
   plotted = filterPoints(points, { start, end, regions });
   if (!plotted.length) {
     $("pattern-note").textContent = "No samples match the selected regions and age range.";
@@ -370,10 +374,6 @@ async function init() {
     drivers = driverRows;
     if (!catalog.size || !samples.length || drivers.some(row => !catalog.has(row.gene))) throw new Error("Invalid BrainSpan catalog or driver mappings.");
     $("genes").replaceChildren(...manifest.map(row => option(row.gene)));
-    for (const field of REGION_FIELDS) {
-      $(field).replaceChildren(option("All"), ...[...new Set(samples.map(row => row[field]))].sort().map(value => option(value)));
-      $(field).value = "All";
-    }
     $("start").value = Math.min(...samples.map(row => row.Days));
     $("end").value = Math.max(...samples.map(row => row.Days));
     const query = new URLSearchParams(location.search).get("gene");

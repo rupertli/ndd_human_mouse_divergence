@@ -6,6 +6,15 @@ export const STAGES = {
 };
 export const REGION_FIELDS = ["structure_acronym", "structure_group1", "structure_group2"];
 
+export function regionStructures(region) {
+  switch (region) {
+    case "All": return ["All"];
+    case "Cerebral Cortex": return ["DFC", "VFC", "OFC", "MFC", "M1C", "S1C", "A1C", "V1C", "IPC", "ITC", "STC"];
+    case "Cerebellum": return ["CBC", "CB"];
+    default: throw new Error(`Unknown brain region: ${region}.`);
+  }
+}
+
 export function selectGeneData(batch, gene) {
   return {
     profiles: batch.profiles.filter(row => row.gene === gene),
