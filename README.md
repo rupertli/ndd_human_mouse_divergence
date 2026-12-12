@@ -102,6 +102,9 @@ developmental explorer, identifies the selected gene's cluster, lists all member
 (including the highlighted selected gene), draws the cluster-average expression
 trend, then shows HPO, GO, and KEGG results for the whole cluster.
 Enrichment is no longer filtered to rows containing the selected gene.
+GO and KEGG tables have independent Ontology and Category dropdowns populated
+from the cluster's results. Both default to All and reset when another gene is
+selected; filtering preserves adjusted p-value ordering and updates result counts.
 Member buttons select another gene; `?gene=ACTB` supports direct links.
 The chart uses the exported `Mean_Expression`, `SE`, and `N`, with mean +/- SE
 shading and a values table. The six developmental phases are ordered categories,

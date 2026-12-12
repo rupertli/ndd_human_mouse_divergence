@@ -117,7 +117,8 @@ function renderTerms(container, rows, kind, cluster, context = null) {
   wrapper.setAttribute("role", "region");
   wrapper.setAttribute("aria-label", `${kind} enrichment for cluster ${cluster}; scroll to view all rows and columns`);
   const table = el("table");
-  table.append(el("caption", `${rows.length} ${kind} ${rows.length === 1 ? "result" : "results"} for cluster ${cluster}, ordered by adjusted p-value. Not filtered by selected-gene membership.`));
+  const caption = el("caption", `${rows.length} ${kind} ${rows.length === 1 ? "result" : "results"} for cluster ${cluster}, ordered by adjusted p-value. Not filtered by selected-gene membership.`);
+  table.append(caption);
   const head = el("thead");
   const headings = el("tr");
   const extra = kind === "HPO" ? "HPO community" : kind === "GO" ? "Ontology" : "Category";
@@ -130,6 +131,7 @@ function renderTerms(container, rows, kind, cluster, context = null) {
   }
   head.append(headings);
   const body = el("tbody");
+  const categoryRows = new Map();
   for (const row of rows) {
     const tr = el("tr");
     const id = el("td");
@@ -137,6 +139,8 @@ function renderTerms(container, rows, kind, cluster, context = null) {
     const description = kind === "HPO" ? row.Term : row.Description;
     const category = kind === "HPO" ? row.community || "Not provided" :
       kind === "GO" ? row.ONTOLOGY || "Not provided" : row.category || "Not provided";
+    if (!categoryRows.has(category)) categoryRows.set(category, []);
+    categoryRows.get(category).push(tr);
     const p = Number(row[kind === "HPO" ? "Adjusted.P.value" : "p.adjust"]);
     const genes = kind === "HPO" ? row.Genes.split(";").map(g => g.trim()) :
       row.geneID.split("/").map(id => symbolsById.get(id)?.length ? symbolsById.get(id).join(" / ") : `Entrez ${id}`);
@@ -147,6 +151,32 @@ function renderTerms(container, rows, kind, cluster, context = null) {
   table.append(head, body);
   wrapper.append(table);
   container.replaceChildren(wrapper);
+  if (kind === "GO" || kind === "KEGG") {
+    const filter = el("div", undefined, "enrichment-filter");
+    const select = el("select");
+    select.id = `${kind.toLowerCase()}-filter`;
+    const label = el("label", extra);
+    label.htmlFor = select.id;
+    const all = el("option", `All ${kind === "GO" ? "ontologies" : "categories"}`);
+    all.value = "";
+    select.append(all);
+    for (const category of [...categoryRows.keys()].sort()) {
+      const option = el("option", category);
+      option.value = category;
+      select.append(option);
+    }
+    select.addEventListener("change", () => {
+      let count = 0;
+      for (const [category, terms] of categoryRows) {
+        const visible = !select.value || category === select.value;
+        for (const term of terms) term.hidden = !visible;
+        if (visible) count += terms.length;
+      }
+      caption.textContent = `${count} of ${rows.length} ${kind} results for cluster ${cluster}${select.value ? ` (${extra}: ${select.value})` : ""}, ordered by adjusted p-value. Not filtered by selected-gene membership.`;
+    });
+    filter.append(label, select);
+    container.prepend(filter);
+  }
   if (context) container.prepend(el("p", "Orphanet disease-onset context, not phenotype onset. Counts are unweighted clinical entities, not patients; one entity may contribute to several categories. Shaded bins indicate any interval overlap, not the most likely phase.", "scope"));
 }
 

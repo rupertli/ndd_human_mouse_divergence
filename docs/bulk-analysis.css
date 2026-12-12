@@ -36,6 +36,8 @@
 .bulk-table-wrap th, .bulk-table-wrap td { min-width: 110px; }
 .bulk-table-wrap td:nth-child(2) { min-width: 240px; }
 .bulk-table-wrap caption { text-align: left; padding: 12px; color: var(--cp-text); }
+.enrichment-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.enrichment-filter label { font-weight: 600; }
 .bulk-empty { color: var(--cp-text); }
 .onset-cell { min-width: 320px; }
 .onset-cell p, .onset-cell ul { font-size: .9rem; }
