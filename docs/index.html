@@ -13,7 +13,7 @@
     })();
   </script>
   <link rel="stylesheet" href="styles.css">
-  <script type="module" src="scripts/explorer.mjs?v=2"></script>
+  <script type="module" src="scripts/explorer.mjs?v=3"></script>
 </head>
 <body>
   <svg class="icon-definitions" aria-hidden="true" focusable="false" width="0" height="0">
@@ -44,6 +44,7 @@
       <p class="intro">Explore enriched cerebral-cortex trajectories across five exploratory developmental bins and cerebellar trajectories across four prenatal-to-neonatal phases.</p>
       </div>
     </header>
+    <nav aria-label="Analysis pages"><p><strong aria-current="page">Human–mouse trajectories</strong> · <a href="bulk-analysis.html">NDD bulk analysis</a> · <a href="brainspan.html">BrainSpan profiles</a> · <a href="gsea-hpo.html">GSEA by HPO term</a></p></nav>
     <section class="toolbar" aria-label="Ranking controls">
       <label>Genes per region <input id="top-n" type="number" min="1" value="20" step="1" required disabled></label>
       <label>Show <select id="direction" disabled><option value="divergent">Most divergent</option><option value="similar">Least divergent (most similar)</option></select></label>

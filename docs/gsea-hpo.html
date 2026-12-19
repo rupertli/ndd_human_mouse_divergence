@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSEA divergence results by HPO term</title>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .hpo-layout { display: grid; grid-template-columns: minmax(300px, 1fr) 2fr; gap: 1rem; align-items: start; }
+    @media (max-width: 900px) { .hpo-layout { grid-template-columns: 1fr; } }
+    .hpo-tree { max-height: 32rem; overflow: auto; }
+    .hpo-tree ul { list-style: none; margin: 0; padding-left: 1.1rem; }
+    .hpo-tree > ul { padding-left: 0; }
+    .hpo-tree li { margin: .1rem 0; }
+    .hpo-node { display: flex; align-items: baseline; gap: .3rem; }
+    .hpo-toggle { width: 1.4rem; flex: none; background: none; border: none; cursor: pointer; color: inherit; }
+    .hpo-toggle[disabled] { visibility: hidden; }
+    .hpo-select { background: none; border: none; cursor: pointer; color: inherit; text-align: left; padding: .1rem .3rem; border-radius: .3rem; }
+    .hpo-select:hover { text-decoration: underline; }
+    .hpo-select.selected { font-weight: 700; outline: 2px solid currentColor; }
+    .hpo-id { opacity: .65; font-size: .85em; }
+    .hpo-badge { font-size: .75em; border: 1px solid currentColor; border-radius: .6rem; padding: 0 .35rem; opacity: .75; }
+    .result-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .result-table th, .result-table td { padding: .3rem .5rem; border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); text-align: left; vertical-align: top; }
+    .result-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .lead-edge { max-width: 28rem; }
+    .gene-chip { display: inline-block; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: .6rem; padding: 0 .4rem; margin: .1rem; font-size: .85em; }
+    .top-genes li { margin: .15rem 0; }
+    .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: .5rem; margin: .5rem 0; }
+    .detail-grid div { border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: .5rem; padding: .35rem .5rem; }
+    .detail-grid dt { font-size: .75em; opacity: .7; }
+    .detail-grid dd { margin: 0; font-weight: 600; }
+  </style>
+  <script type="module" src="scripts/gsea-hpo.mjs?v=7"></script>
+</head>
+<body>
+  <main>
+    <header class="report-header">
+      <div class="report-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18M6 16l5-6 4 3 6-8"/></svg></div>
+      <div>
+        <p class="eyebrow">HUMAN–MOUSE DIVERGENCE · GSEA · HPO</p>
+        <h1>GSEA divergence results by HPO term</h1>
+        <p class="intro">Browse the Human Phenotype Ontology from the root down, pick a term and a brain region, and inspect the preranked GSEA result (NES, ES, set size, adjusted P, leading edge) computed on the per-gene human–mouse divergence ranking. Positive NES = enriched among divergent genes; negative NES = enriched among conserved genes.</p>
+      </div>
+    </header>
+    <nav aria-label="Analysis pages"><p><a href="index.html">Human–mouse trajectories</a> · <a href="bulk-analysis.html">NDD bulk analysis</a> · <a href="brainspan.html">BrainSpan profiles</a> · <strong aria-current="page">GSEA by HPO term</strong></p></nav>
+    <p id="status" role="status" aria-live="polite">Loading HPO hierarchy and GSEA tables…</p>
+    <p id="error" class="error" role="alert" hidden></p>
+    <form class="toolbar" aria-label="Region selection" onsubmit="return false">
+      <label>Brain region<select id="region" disabled><option value="cortex">Cortex</option><option value="cerebellum">Cerebellum</option></select></label>
+    </form>
+    <p class="hint">All served data are pre-filtered to the exploratory threshold (adjusted P &lt; 0.25); tables are ordered by absolute NES (strongest enrichment first). No HPO term reaches adjusted P &lt; 0.05 in either region, and no cortex HPO term or cerebellum KEGG pathway reaches 0.25 at all — treat results as exploratory, not significant findings.</p>
+    <div class="hpo-layout">
+      <section class="card" aria-label="HPO term browser">
+        <h2>Choose an HPO term</h2>
+        <p class="hint">Expand ▸ to drill into child terms, or click a term name to select it at the current level. The badge counts terms with a GSEA result in the selected region: "self" means the term itself was tested; the number is tested descendant terms.</p>
+        <div id="tree" class="hpo-tree"></div>
+      </section>
+      <section class="card" aria-label="GSEA results">
+        <h2 id="result-title">Select a term</h2>
+        <div id="self-result"></div>
+        <h3 id="children-title" hidden>Tested descendant terms</h3>
+        <div id="children-table" class="list-wrap"></div>
+        <div id="top-genes"></div>
+      </section>
+    </div>
+    <section class="card" aria-label="Gene pathway lookup">
+      <h2>Where does a gene drive enrichment?</h2>
+      <p class="hint">Pick a gene to list every KEGG pathway, Reactome pathway, and GO biological process (same region, same divergence ranking) whose GSEA leading edge contains it. KEGG pathways are shown first, then Reactome, then GO terms; each list is ordered by absolute NES.</p>
+      <form class="toolbar" onsubmit="return false">
+        <label>Gene symbol<input id="lookup-gene" type="search" list="lookup-genes" autocomplete="off" placeholder="e.g. GABRG2" disabled></label>
+        <datalist id="lookup-genes"></datalist>
+      </form>
+      <div id="gene-results"></div>
+    </section>
+    <details class="methods">
+      <summary>Data notes</summary>
+      <p>GSEA was run with fgsea on genes ranked by their final cross-species divergence score (maximum descriptive divergence across eligible cell classes), median-centered, separately per region. HPO gene sets derive from HPO genes-to-phenotype annotations; the hierarchy shown is the HPO is_a graph (release 2026-09-01) restricted to the terms retained at adjusted P &lt; 0.25 and their ancestors, so every branch leads to at least one term with served results. A term can appear under several parents (HPO is a directed acyclic graph). Benjamini–Hochberg correction was applied within each gene-set collection per region; divergence scores are not comparable between regions. The CSVs served here retain only rows with adjusted P &lt; 0.25 (the conventional GSEA exploratory threshold); full unfiltered result tables are available from the analysis pipeline outputs.</p>
+      <p><a href="data/GSEA_divergence_results/gsea_cortex_HPO.csv">Cortex HPO results CSV</a> · <a href="data/GSEA_divergence_results/gsea_cerebellum_HPO.csv">Cerebellum HPO results CSV</a> · <a href="data/GSEA_divergence_results/gsea_cortex_Reactome.csv">Cortex Reactome CSV</a> · <a href="data/GSEA_divergence_results/gsea_cerebellum_Reactome.csv">Cerebellum Reactome CSV</a> · <a href="data/GSEA_divergence_results/hpo-hierarchy.json">HPO hierarchy JSON</a></p>
+    </details>
+    <noscript>This page requires JavaScript and HTTP hosting to load the GSEA tables.</noscript>
+  </main>
+</body>
+</html>

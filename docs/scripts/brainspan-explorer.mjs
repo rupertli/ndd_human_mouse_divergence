@@ -405,12 +405,6 @@ $("pattern-csv").onclick = () => {
   download(toCSV(rows, ["gene", "profile", "profile_id", "sample_id", "donor_id", "age", "gender", "Days", "age_group", ...REGION_FIELDS, "value"]), "text/csv", `BrainSpan_${profileId()}_${applied.profile}_samples.csv`);
 };
 $("network-csv").onclick = () => download(toCSV(edges, ["source", "target", "source_gene", "target_gene", "MI", "pearson", "spearman"]), "text/csv", `Network_${applied.driver}.csv`);
-for (const link of document.querySelectorAll("nav a")) {
-  const url = new URL(link.href);
-  url.searchParams.set("scoutTheme", document.documentElement.dataset.theme);
-  link.href = url.href;
-}
-
 async function init() {
   try {
     const [manifest, sampleRows, driverRows] = await Promise.all([csv("manifest.csv"), csv("samples.csv"), csv("drivers.csv")]);

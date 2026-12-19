@@ -413,6 +413,17 @@ try {
   controls.n.addEventListener("change", refresh);
   controls.direction.addEventListener("change", refresh);
   refresh();
+  // Deep link: ?gene=SYMBOL preselects that gene's details (as on the
+  // BrainSpan and bulk-analysis pages).
+  const requestedGene = new URLSearchParams(location.search).get("gene");
+  if (requestedGene) {
+    const gene = resolveGene(genes, requestedGene);
+    if (gene) selectGene(gene);
+    else {
+      controls.geneError.textContent = `No gene matches "${requestedGene}" in either dataset.`;
+      controls.geneError.hidden = false;
+    }
+  }
   loadBulkNavigation();
 } catch (error) {
   controls.overlap.textContent = "Data could not be loaded.";
