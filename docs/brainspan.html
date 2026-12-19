@@ -14,7 +14,7 @@
   </script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="brainspan.css">
-  <script type="module" src="scripts/brainspan-explorer.mjs?v=4"></script>
+  <script type="module" src="scripts/brainspan-explorer.mjs?v=5"></script>
 </head>
 <body>
   <main>
@@ -37,6 +37,7 @@
       <button type="submit" id="draw" disabled>Draw</button>
     </form>
     <p class="hint">Enter any gene in the existing SysNDD/SFARI/DBD NDD/ASD union. Missing expression or driver data are reported explicitly. Selecting a new gene updates its drivers; press Draw to load its CSVs.</p>
+    <div id="peak-info" class="hint" aria-live="polite" hidden></div>
     <div class="brainspan-layout">
       <aside class="card" aria-label="Pattern plot options">
         <h2>Plot options</h2>

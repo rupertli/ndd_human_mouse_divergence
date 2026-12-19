@@ -6,6 +6,7 @@ const root = new URL("../data/BrainSpan_NDD/", import.meta.url);
 const ns = "http://www.w3.org/2000/svg";
 const cache = new Map();
 let catalog, samples, drivers, applied = null, plotted = [], edges = [], request = 0;
+let peakGene = new Map(), peakDrivers = new Map();
 
 function element(tag, attributes = {}, text) {
   const node = document.createElementNS(ns, tag);
@@ -38,7 +39,55 @@ function updateDrivers() {
   if (choices.some(row => row.driver_id === previous)) $("driver").value = previous;
   else if (choices.some(row => row.driver_id === `${gene}_TF`)) $("driver").value = `${gene}_TF`;
   $("driver").disabled = !choices.length;
+  renderPeakInfo();
 }
+// Peak-calling summary under the gene selector: expression vs activity peak
+// periods per driver, with an alert icon when the gene-level mean-of-drivers
+// peak comparison flags a possible functional delay (activity peaks later).
+function renderPeakInfo() {
+  const container = $("peak-info");
+  const gene = currentGene();
+  const summary = gene ? peakGene.get(gene) : undefined;
+  if (!gene || !summary) {
+    container.hidden = true;
+    container.replaceChildren();
+    return;
+  }
+  container.replaceChildren();
+  const heading = document.createElement("p");
+  if (summary.activity_later === "TRUE") {
+    const icon = document.createElement("span");
+    icon.textContent = "⚠️ ";
+    icon.setAttribute("role", "img");
+    icon.setAttribute("aria-label", "Alert: possible functional delay");
+    icon.title = "Inferred activity peaks later than expression (possible functional delay)";
+    const strong = document.createElement("strong");
+    strong.textContent = `${gene}: inferred activity peaks later than expression (possible functional delay).`;
+    heading.append(icon, strong);
+  } else if (summary.peak_divergent === "TRUE") {
+    heading.textContent = `${gene}: activity peak differs from expression peak (activity earlier).`;
+  } else {
+    heading.textContent = `${gene}: expression and inferred activity peak in the same period (${summary.expression_peak_period}).`;
+  }
+  container.append(heading);
+  const rows = peakDrivers.get(gene) ?? [];
+  if (rows.length) {
+    const list = document.createElement("ul");
+    list.className = "peak-driver-list";
+    for (const row of rows) {
+      const item = document.createElement("li");
+      const delta = Number(row.delta_periods);
+      const direction = !Number.isFinite(delta) || delta === 0 ? "same period"
+        : delta > 0 ? `activity ${delta} period${delta > 1 ? "s" : ""} later`
+        : `activity ${-delta} period${delta < -1 ? "s" : ""} earlier`;
+      item.textContent = `${row.driver_id}: expression peak ${row.expression_peak_period || "not available"} · activity peak ${row.activity_peak_period} (${row.expression_peak_period ? direction : "no comparison"})`;
+      list.append(item);
+    }
+    container.append(list);
+  }
+  container.hidden = false;
+}
+
 function setBusy(busy) {
   for (const id of ["gene", "profile", "draw"]) $(id).disabled = busy;
   $("driver").disabled = busy || !$("driver").options.length;
@@ -372,6 +421,20 @@ async function init() {
     }
     samples = prepareSamples(sampleRows);
     drivers = driverRows;
+    // Peak-calling summaries are optional: the page works without them.
+    try {
+      const [geneRows, driverPeakRows] = await Promise.all([
+        csv("peak_calling_gene_level.csv"),
+        csv("peak_calling_driver_level.csv"),
+      ]);
+      peakGene = new Map(geneRows.map(row => [row.gene, row]));
+      peakDrivers = new Map();
+      for (const row of driverPeakRows) {
+        if (!row.driver_id || !row.activity_peak_period) continue;
+        if (!peakDrivers.has(row.gene)) peakDrivers.set(row.gene, []);
+        peakDrivers.get(row.gene).push(row);
+      }
+    } catch { /* peak files absent: hide the summary */ }
     if (!catalog.size || !samples.length || drivers.some(row => !catalog.has(row.gene))) throw new Error("Invalid BrainSpan catalog or driver mappings.");
     $("genes").replaceChildren(...manifest.map(row => option(row.gene)));
     $("start").value = Math.min(...samples.map(row => row.Days));
