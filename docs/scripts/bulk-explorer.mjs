@@ -107,17 +107,38 @@ function onsetCells(id, context) {
   return [onset, alignment];
 }
 
-function renderTerms(container, rows, kind, cluster, context = null) {
+function rowOverlapSymbols(row, kind) {
+  return kind === "HPO" ? row.Genes.split(";").map(g => g.trim()) :
+    row.geneID.split("/").flatMap(id => symbolsById.get(id) ?? []);
+}
+
+function renderTerms(container, rows, kind, cluster, context = null, gene = null) {
   if (!rows.length) {
     container.replaceChildren(el("p", `No ${kind} enrichment rows were exported for cluster ${cluster}. This does not mean its genes lack ${kind} annotations.`, "bulk-empty"));
     return;
+  }
+  // For GO and KEGG, show only terms whose overlap genes include the selected gene.
+  const total = rows.length;
+  const geneFiltered = gene && (kind === "GO" || kind === "KEGG");
+  if (geneFiltered) {
+    const target = gene.toUpperCase();
+    rows = rows.filter(row => rowOverlapSymbols(row, kind)
+      .some(symbol => symbol.toUpperCase() === target));
+    if (!rows.length) {
+      container.replaceChildren(el("p", `None of the ${total} ${kind} enrichment rows for cluster ${cluster} include ${gene} among their overlap genes. The cluster-level ${kind} results describe other members of this cluster.`, "bulk-empty"));
+      return;
+    }
   }
   const wrapper = el("div", undefined, "bulk-table-wrap");
   wrapper.tabIndex = 0;
   wrapper.setAttribute("role", "region");
   wrapper.setAttribute("aria-label", `${kind} enrichment for cluster ${cluster}; scroll to view all rows and columns`);
   const table = el("table");
-  const caption = el("caption", `${rows.length} ${kind} ${rows.length === 1 ? "result" : "results"} for cluster ${cluster}, ordered by adjusted p-value. Not filtered by selected-gene membership.`);
+  const captionSuffix = geneFiltered ?
+    `of ${total} for cluster ${cluster} include ${gene} in their overlap genes, ordered by adjusted p-value.` :
+    `for cluster ${cluster}, ordered by adjusted p-value. Not filtered by selected-gene membership.`;
+  const caption = el("caption",
+    `${rows.length} ${kind} ${rows.length === 1 ? "result" : "results"} ${captionSuffix}`);
   table.append(caption);
   const head = el("thead");
   const headings = el("tr");
@@ -172,7 +193,7 @@ function renderTerms(container, rows, kind, cluster, context = null) {
         for (const term of terms) term.hidden = !visible;
         if (visible) count += terms.length;
       }
-      caption.textContent = `${count} of ${rows.length} ${kind} results for cluster ${cluster}${select.value ? ` (${extra}: ${select.value})` : ""}, ordered by adjusted p-value. Not filtered by selected-gene membership.`;
+      caption.textContent = `${count} of ${rows.length} ${kind} results${geneFiltered ? ` including ${gene} in overlap genes` : ""} for cluster ${cluster}${select.value ? ` (${extra}: ${select.value})` : ""}, ordered by adjusted p-value.${geneFiltered ? "" : " Not filtered by selected-gene membership."}`;
     });
     filter.append(label, select);
     container.prepend(filter);
@@ -328,7 +349,7 @@ async function selectGene() {
       const records = await enrichment(cluster, kind);
       if (token !== selectionToken) return;
       const rows = clusterTerms(records, kind);
-      renderTerms(container, rows, kind, cluster);
+      renderTerms(container, rows, kind, cluster, null, gene);
       if (kind === "HPO" && rows.length) {
         try {
           onsetPromise ??= load("orphanet-hpo-context.json", true).catch(error => {
