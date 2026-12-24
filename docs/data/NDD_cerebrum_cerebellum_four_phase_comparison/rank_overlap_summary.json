@@ -1,0 +1,60 @@
+{
+  "cerebrum_ranked_genes": 3110,
+  "cerebellum_ranked_genes": 3317,
+  "common_ranked_genes": 2891,
+  "rank_spearman_rho": 0.021630899642904287,
+  "rank_spearman_p_descriptive_only": 0.24495785722861474,
+  "top_overlap": {
+    "5": {
+      "count": 0,
+      "jaccard": 0,
+      "genes": []
+    },
+    "10": {
+      "count": 0,
+      "jaccard": 0,
+      "genes": []
+    },
+    "20": {
+      "count": 0,
+      "jaccard": 0,
+      "genes": []
+    },
+    "50": {
+      "count": 3,
+      "jaccard": 0.030927835051546393,
+      "genes": [
+        "PIGH",
+        "PLCH1",
+        "TMTC3"
+      ]
+    },
+    "100": {
+      "count": 7,
+      "jaccard": 0.03626943005181347,
+      "genes": [
+        "CLIP1",
+        "EZH1",
+        "FRAS1",
+        "PIGH",
+        "PLCH1",
+        "SACS",
+        "TMTC3"
+      ]
+    }
+  },
+  "cerebrum_top5_in_cerebellum": {
+    "PISD": 2435,
+    "STT3A": 2008,
+    "PNPLA8": 1162,
+    "LMNA": 426,
+    "XRRA1": 1708
+  },
+  "cerebellum_top5_in_cerebrum": {
+    "PHB1": null,
+    "ELOVL2": 2527,
+    "ZFTRAF1": null,
+    "LRRC24": 2290,
+    "DPP10": 3035
+  }
+}
