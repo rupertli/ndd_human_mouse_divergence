@@ -241,7 +241,10 @@ node --test tests\brainspan.test.mjs
 
 Default inputs are the sibling workspace's
 `brainspan-dev\brainspan-dev\extdata\brainspan.db` and
-`scRNASeq\NDD_human_mouse_trajectory_cerebellum_6_Phases\ndd_gene_provenance.csv`.
+`scRNASeq\ndd_gene_provenance.csv`.
+The shared gene list is alongside the provenance file at `scRNASeq\ndd_genes.txt`.
+The four-phase cerebellar script in `code\scRNASeq` defaults to this workspace
+gene list; pass `--gene-file` explicitly when using another directory layout.
 For another checkout, pass explicit source paths:
 
 ```powershell

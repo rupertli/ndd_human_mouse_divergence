@@ -1,0 +1,37 @@
+species,source_field,source_label,cell_class,cross_species_state,include,exclusion_reason
+human,Lineage,ExNeu,excitatory_lineage,excitatory_lineage,true,
+human,Lineage,IN,inhibitory_lineage,inhibitory_lineage,true,
+human,Lineage,AST,astroglial_lineage,astroglial_lineage,true,
+human,Lineage,GLIALPROG,astroglial_lineage,astroglial_lineage,true,
+human,Lineage,OL,oligodendrocyte_lineage,oligodendrocyte_lineage,true,
+human,Lineage,OPC,oligodendrocyte_lineage,oligodendrocyte_lineage,true,
+human,Lineage,MG,microglia,microglia,true,
+human,Lineage,VASC,vascular,vascular,true,
+human,Lineage,OUT,excluded,excluded,false,Out-of-scope or unclassified cells
+mouse,New_cellType,Apical progenitors,excitatory_lineage,apical_progenitor,true,
+mouse,New_cellType,Intermediate progenitors,excitatory_lineage,intermediate_progenitor,true,
+mouse,New_cellType,UL CPN,excitatory_lineage,upper_layer_projection_neuron,true,
+mouse,New_cellType,Layer 4,excitatory_lineage,layer_4_neuron,true,
+mouse,New_cellType,CThPN,excitatory_lineage,corticothalamic_projection_neuron,true,
+mouse,New_cellType,DL CPN,excitatory_lineage,deep_layer_callosal_projection_neuron,true,
+mouse,New_cellType,DL_CPN_1,excitatory_lineage,deep_layer_callosal_projection_neuron,true,
+mouse,New_cellType,DL_CPN_2,excitatory_lineage,deep_layer_callosal_projection_neuron,true,
+mouse,New_cellType,SCPN,excitatory_lineage,subcerebral_projection_neuron,true,
+mouse,New_cellType,Layer 6b,excitatory_lineage,layer_6b_neuron,true,
+mouse,New_cellType,Migrating neurons,excitatory_lineage,migrating_neuron,true,
+mouse,New_cellType,Immature neurons,excitatory_lineage,immature_neuron,true,
+mouse,New_cellType,Cajal Retzius cells,excitatory_lineage,cajal_retzius_cell,true,
+mouse,New_cellType,NP,excitatory_lineage,neural_progenitor,true,
+mouse,New_cellType,Interneurons,inhibitory_lineage,inhibitory_lineage,true,
+mouse,New_cellType,Astrocytes,astroglial_lineage,astrocyte,true,
+mouse,New_cellType,Cycling glial cells,astroglial_lineage,cycling_glial_cell,true,
+mouse,New_cellType,Oligodendrocytes,oligodendrocyte_lineage,oligodendrocyte,true,
+mouse,New_cellType,Microglia,microglia,microglia,true,
+mouse,New_cellType,VLMC,vascular,vascular_leptomeningeal_cell,true,
+mouse,New_cellType,Endothelial cells,vascular,endothelial_cell,true,
+mouse,New_cellType,Pericytes,vascular,pericyte,true,
+mouse,New_cellType,Doublet,excluded,excluded,false,Doublet
+mouse,New_cellType,Low quality cells,excluded,excluded,false,Low-quality cells
+mouse,New_cellType,Red blood cells,excluded,excluded,false,Peripheral erythroid cells
+mouse,New_cellType,nan,excluded,excluded,false,Missing annotation
+mouse,New_cellType,Null,excluded,excluded,false,Missing annotation
