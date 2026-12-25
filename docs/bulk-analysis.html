@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NDD bulk expression cluster explorer</title>
+  <title>Human Gene Cluster and Enriched Functions/Phenotypes</title>
   <script>
     (() => {
       const param = new URLSearchParams(window.location.search).get("scoutTheme");
@@ -55,11 +55,11 @@
       </div>
       <div>
         <p class="eyebrow">NDD BULK RNA-SEQ · EXPRESSION / K-MEANS · V2</p>
-        <h1>NDD bulk expression cluster explorer</h1>
+        <h1>Human Gene Cluster and Enriched Functions/Phenotypes</h1>
         <p class="intro">Select a gene to find its cluster, explore all cluster members and their average expression trend, then view cluster-wide HPO, GO, and KEGG enrichment.</p>
       </div>
     </header>
-    <nav aria-label="Analysis pages"><p><a href="index.html">Human–mouse trajectories</a> · <strong aria-current="page">NDD bulk analysis</strong> · <a href="brainspan.html">BrainSpan profiles</a> · <a href="gsea-hpo.html">GSEA by HPO term</a></p></nav>
+    <nav aria-label="Analysis pages"><p><a href="index.html">Human-mouse developmental comparison</a> · <strong aria-current="page">Human Gene Cluster and Enriched Functions/Phenotypes</strong> · <a href="brainspan.html">Human Expression Vs. Activity Developmental Comparison</a></p></nav>
     <form id="gene-form" class="toolbar" role="search">
       <label for="gene-search">Gene symbol
         <input id="gene-search" type="search" list="gene-options" placeholder="For example, ACTB" required disabled autocomplete="off">
