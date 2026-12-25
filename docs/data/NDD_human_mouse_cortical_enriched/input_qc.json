@@ -1,7 +1,7 @@
 [
   {
     "species": "human",
-    "file": "C:\\repos\\genom\\scRNASeq\\cortical_enriched\\velmeshev_2023_adapter.h5ad",
+    "file": "C:\\repos\\genom\\scRNASeq\\cerebrum-cortical\\cortical_enriched\\velmeshev_2023_adapter.h5ad",
     "cells": 709372,
     "features": 17631,
     "replicate_column": "replicate_id",
@@ -109,7 +109,7 @@
   },
   {
     "species": "mouse",
-    "file": "C:\\repos\\genom\\scRNASeq\\cortical_enriched\\di_bella_2021_adapter.h5ad",
+    "file": "C:\\repos\\genom\\scRNASeq\\cerebrum-cortical\\cortical_enriched\\di_bella_2021_adapter.h5ad",
     "cells": 77833,
     "features": 27998,
     "replicate_column": "replicate_id",
@@ -137,7 +137,7 @@
   },
   {
     "species": "human",
-    "file": "C:\\repos\\genom\\scRNASeq\\cortical_enriched\\wang_2025_adapter.h5ad",
+    "file": "C:\\repos\\genom\\scRNASeq\\cerebrum-cortical\\cortical_enriched\\wang_2025_adapter.h5ad",
     "cells": 232328,
     "features": 35477,
     "replicate_column": "replicate_id",
@@ -185,7 +185,7 @@
   },
   {
     "species": "mouse",
-    "file": "C:\\repos\\genom\\scRNASeq\\cortical_enriched\\gao_2025_adapter.h5ad",
+    "file": "C:\\repos\\genom\\scRNASeq\\cerebrum-cortical\\cortical_enriched\\gao_2025_adapter.h5ad",
     "cells": 568654,
     "features": 32285,
     "replicate_column": "replicate_id",

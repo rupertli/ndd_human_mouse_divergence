@@ -1,0 +1,179 @@
+{
+  "generated_utc": "2026-12-25T12:50:22.527003+00:00",
+  "score_formula": "(1-rho)/2 + raw_z_RMSE/2 + (1-direction_agreement) + peak_distance/(P-1)",
+  "score_range": [
+    0,
+    4
+  ],
+  "cortical_phases": 5,
+  "cerebellar_phases": 4,
+  "cortical_input": "Four relocated adapters; validated per-dataset pseudobulk cache copies.",
+  "cerebellar_input": "Human and mouse Sepp H5AD files, freshly aggregated.",
+  "fgsea": {
+    "version": "1.38.0",
+    "r_version": "4.6.0",
+    "nPermSimple": 100000,
+    "seed": 12345,
+    "minSize": 10,
+    "maxSize": 500,
+    "scoreType": "std",
+    "eps": 0,
+    "parallel_backend": "SerialParam",
+    "significant_adjusted_p_threshold": 0.05,
+    "ranking_warning": "Some scores are tied; no jitter was introduced.",
+    "annotation_source": "Existing cached GMT collections and local genes_to_phenotype.txt, unchanged."
+  },
+  "validation": {
+    "NDD_human_mouse_cortical_enriched": {
+      "gene_class_rows": 19170,
+      "finite_scores": 18966,
+      "unique_genes": 3303,
+      "finite_ranked_genes": 3294,
+      "minimum": 0.0,
+      "maximum": 3.999002137182622,
+      "top5": [
+        "FBXO31",
+        "TCHH",
+        "VPS36",
+        "PIGV",
+        "KDM5C"
+      ],
+      "unchanged_columns_verified": [
+        "brain_region",
+        "n_common_phases",
+        "common_phases",
+        "human_total_gene_count",
+        "human_detected_cells",
+        "mouse_total_gene_count",
+        "mouse_detected_cells",
+        "spearman_rho",
+        "spearman_p",
+        "spearman_bootstrap_ci_low",
+        "spearman_bootstrap_ci_high",
+        "pearson_r",
+        "pearson_p",
+        "z_rmse",
+        "direction_agreement",
+        "human_peak_phase",
+        "mouse_peak_phase",
+        "peak_phase_distance",
+        "interaction_f",
+        "interaction_df1",
+        "interaction_df2",
+        "interaction_p",
+        "interaction_partial_r2",
+        "similarity_class",
+        "spearman_fdr",
+        "pearson_fdr",
+        "interaction_fdr_global",
+        "interaction_fdr_gene",
+        "difference_significance",
+        "inference_status",
+        "human_replicate_type",
+        "mouse_replicate_type",
+        "alignment_status",
+        "analysis_scope",
+        "phase_set",
+        "integration_schema_version"
+      ]
+    },
+    "NDD_cerebellum_four_phase_descriptive": {
+      "gene_class_rows": 15857,
+      "finite_scores": 15700,
+      "unique_genes": 3317,
+      "finite_ranked_genes": 3240,
+      "minimum": 0.0,
+      "maximum": 3.9999832270759677,
+      "top5": [
+        "PHB1",
+        "ELOVL2",
+        "ZFTRAF1",
+        "LRRC24",
+        "DPP10"
+      ],
+      "unchanged_columns_verified": [
+        "brain_region",
+        "n_common_phases",
+        "common_phases",
+        "human_total_gene_count",
+        "human_detected_cells",
+        "mouse_total_gene_count",
+        "mouse_detected_cells",
+        "spearman_rho",
+        "spearman_p",
+        "spearman_bootstrap_ci_low",
+        "spearman_bootstrap_ci_high",
+        "pearson_r",
+        "pearson_p",
+        "z_rmse",
+        "direction_agreement",
+        "human_peak_phase",
+        "mouse_peak_phase",
+        "peak_phase_distance",
+        "interaction_f",
+        "interaction_df1",
+        "interaction_df2",
+        "interaction_p",
+        "interaction_partial_r2",
+        "similarity_class",
+        "spearman_fdr",
+        "pearson_fdr",
+        "interaction_fdr_global",
+        "interaction_fdr_gene",
+        "difference_significance",
+        "inference_status",
+        "human_replicate_type",
+        "mouse_replicate_type",
+        "analysis_scope",
+        "phase_set",
+        "integration_schema_version"
+      ]
+    },
+    "GSEA": {
+      "tested_pathway_region_pairs": 8748,
+      "significant_pathway_region_pairs": 22,
+      "missing_adjusted_p": 0
+    }
+  },
+  "figures": {
+    "Figure2A_coverage.png": {
+      "pixels": [
+        3150,
+        1500
+      ],
+      "sha256": "3638e070999b26d2815fce5e93e7a32272c6494eed26e42dc6b09c3f9f50ca54"
+    },
+    "Figure2B_per_class.png": {
+      "pixels": [
+        3780,
+        1560
+      ],
+      "sha256": "9cf42da4e4196bdd39e03a5fddcd500e34f47689ece815c6ed7fcc1f174246be"
+    },
+    "Figure2C_GSEA_divergence.png": {
+      "pixels": [
+        3780,
+        1920
+      ],
+      "sha256": "0f8b793fc18409351a957435d0081131c86ebf23b6c96c92c3d6599d7431c938"
+    },
+    "Figure2D_NES_comparison_compact.png": {
+      "pixels": [
+        3476,
+        2405
+      ],
+      "sha256": "202d3483ee9604841ec0602a8a9f21467535585de24345ec8ffb46e0a4f7aeaf"
+    },
+    "Figure_4A.png": {
+      "pixels": [
+        2280,
+        1260
+      ],
+      "sha256": "6c4f6c283027cf94194351d61300827a22acb8ea8bf9f7c0cc26af5325ce0637"
+    }
+  },
+  "inputs": {
+    "NDD_human_mouse_cortical_enriched": "fd6d0426c076e2aaccc8d655bcb37add7fa45eb5731cdba32586e51c060cb54a",
+    "NDD_cerebellum_four_phase_descriptive": "d89a7bf1ad58ce3715379e140c1ca94c654cac26452cc86ea8fca36c4a8faea6"
+  }
+}

@@ -61,8 +61,9 @@ trajectories use dashed neutral lines, preserving a non-color distinction.
   composite divergence score, whose range is 0–4. Peak distance is divided
   by the full phase-order span: 4 for enriched cortex and 3 for four-phase
   data, even when a cortical trajectory uses only four shared bins.
-  Website scores and rankings therefore differ from raw scientific outputs;
-  source analysis files outside this repository are not modified.
+  The revised scientific pipelines also use raw z-RMSE / 2, so website scores
+  and rankings agree with regenerated scientific outputs. Scientific `z_rmse`
+  remains raw; the website stores it as `z_rmse_raw` alongside normalized `z_rmse`.
 - Detail medians and means cover eligible cell classes in maximum mode, or just
   the selected cell class in cell-class mode. The trajectory selector shows one
   cell class at a time and defaults to the maximum-scoring cell class.
@@ -293,6 +294,7 @@ node --test tests\explorer.test.mjs
 
 The generator reads the original cortex/cerebellum datasets by default;
 `--enriched` generates the five-bin cortex and four-phase sensitivity assets.
+`--primary` generates only the current five-bin cortex and four-phase cerebellum.
 It reads phase-summary CSVs and similarity CSVs
 exclusively from `docs/data`, then writes the generated JSON files beside
 them. No external source folders are needed to regenerate or serve the site.
@@ -320,3 +322,28 @@ node --test tests\explorer.test.mjs
 Only web-sized summaries, metrics, rankings, coverage, QC, methods, and generated
 trajectories are copied. H5AD files, caches, donor-level pseudobulk matrices, and
 large exact-stage tables are intentionally excluded.
+
+After copying freshly regenerated scientific CSVs into the two primary data
+folders, adapt their raw RMSE columns to the website schema and regenerate assets:
+
+```powershell
+node docs\scripts\rescale-divergence.mjs --primary
+node docs\scripts\build-trajectories.mjs --primary
+node --test tests\explorer.test.mjs
+```
+
+This leaves historical datasets and historical regional-comparison tables unchanged.
+The adapter derives normalized RMSE from `z_rmse_raw` when present, otherwise from
+the scientific raw `z_rmse`; it recomputes rather than rescales the final score.
+
+Regional GSEA is regenerated with `BulkRNASeq/GSEA_divergence.R` from the two
+scientific `trajectory_similarity.csv` inputs. It uses the existing cached GO,
+Reactome, KEGG and HPO collections, a fixed seed, 100,000 preliminary permutations,
+and gene-set sizes 10--500. Copy the regenerated GSEA CSVs and PDFs into
+`docs/data/GSEA_divergence_results`. Then run
+`BulkRNASeq/build_gsea_hpo_hierarchy.py` with the matching local HPO ontology and
+copy its `hpo-hierarchy.json` into that folder. The hierarchy includes terms with
+adjusted P < 0.25 in either region and their ancestors; this exploratory display
+threshold is distinct from the GSEA significance threshold of adjusted P < 0.05.
+`regeneration_metadata.json` records score scaling, analysis settings, validation
+counts, input checksums, and regenerated figure checksums.

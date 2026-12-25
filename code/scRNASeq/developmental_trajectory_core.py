@@ -712,6 +712,18 @@ def nested_phase_interaction_test(
     return float(statistic), pvalue, numerator_df, denominator_df, float(partial_r2)
 
 
+def calculate_descriptive_divergence_score(
+    similarity: pd.DataFrame, n_phases: int,
+) -> pd.Series:
+    """Sum four 0--1 components, preserving raw z-RMSE and missing values."""
+    return (
+        (1 - similarity["spearman_rho"].clip(-1, 1)) / 2
+        + similarity["z_rmse"] / 2
+        + (1 - similarity["direction_agreement"])
+        + similarity["peak_phase_distance"] / max(n_phases - 1, 1)
+    )
+
+
 def compare_trajectories(
     pseudobulk: pd.DataFrame,
     min_cells: int,

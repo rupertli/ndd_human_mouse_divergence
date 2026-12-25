@@ -1,7 +1,7 @@
 [
   {
     "species": "human",
-    "file": "C:\\repos\\genom\\scRNASeq\\snRNA-seq data for human cerebella from 9-12 developmental stages.h5ad",
+    "file": "C:\\repos\\genom\\scRNASeq\\datasets\\Sepp-cerebellum-human-mouse\\snRNA-seq data for human cerebella from 9-12 developmental stages.h5ad",
     "cells": 180956,
     "features": 27010,
     "replicate_column": "donor_id",
@@ -39,7 +39,7 @@
   },
   {
     "species": "mouse",
-    "file": "C:\\repos\\genom\\scRNASeq\\snRNA-seq data for mouse cerebella from 9-12 developmental stages.h5ad",
+    "file": "C:\\repos\\genom\\scRNASeq\\datasets\\Sepp-cerebellum-human-mouse\\snRNA-seq data for mouse cerebella from 9-12 developmental stages.h5ad",
     "cells": 115282,
     "features": 20287,
     "replicate_column": "individual_id",

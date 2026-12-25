@@ -4,7 +4,10 @@ import path from "node:path";
 import { PHASES, EVENT_PHASES, parseCSV, prepareMetrics, numeric } from "./explorer-model.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const inputs = process.argv.includes("--enriched") ? [
+const inputs = process.argv.includes("--primary") ? [
+  "NDD_human_mouse_cortical_enriched",
+  "NDD_cerebellum_four_phase_descriptive",
+] : process.argv.includes("--enriched") ? [
   "NDD_human_mouse_cortical_enriched",
   "NDD_human_mouse_cortical_enriched_legacy",
 ] : [

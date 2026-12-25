@@ -19,7 +19,6 @@ from analyze_human_mouse_cortical_trajectories import (
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-WORKSPACE_DIR = SCRIPT_DIR.parents[3]
 
 
 def add_integration_columns(frame: pd.DataFrame) -> pd.DataFrame:
@@ -53,11 +52,8 @@ def make_descriptive(similarity: pd.DataFrame) -> pd.DataFrame:
     for column in inferential_columns:
         if column in result:
             result[column] = np.nan
-    result["descriptive_divergence_score"] = (
-        (1 - result["spearman_rho"].clip(-1, 1)) / 2
-        + result["z_rmse"]
-        + (1 - result["direction_agreement"])
-        + result["peak_phase_distance"] / max(len(PHASE_ORDER) - 1, 1)
+    result["descriptive_divergence_score"] = core.calculate_descriptive_divergence_score(
+        result, len(PHASE_ORDER),
     )
     result["difference_priority_score"] = result["descriptive_divergence_score"]
     result["difference_significance"] = "not_tested_descriptive_framework"
@@ -89,8 +85,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--gene-file",
         type=Path,
-        default=WORKSPACE_DIR / "scRNASeq" / "ndd_genes.txt",
-        help="NDD gene list; defaults to the sibling workspace's scRNASeq/ndd_genes.txt.",
+        default=SCRIPT_DIR / "ndd_genes.txt",
     )
     parser.add_argument("--genes", nargs="+")
     parser.add_argument("--ortholog-map", type=Path)

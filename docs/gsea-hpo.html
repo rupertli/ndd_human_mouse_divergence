@@ -57,7 +57,7 @@
     <form class="toolbar" aria-label="Region selection" onsubmit="return false">
       <label>Brain region<select id="region" disabled><option value="cortex">Cortex</option><option value="cerebellum">Cerebellum</option></select></label>
     </form>
-    <p class="hint">All served data are pre-filtered to the exploratory threshold (adjusted P &lt; 0.25); tables are ordered by absolute NES (strongest enrichment first). No HPO term reaches adjusted P &lt; 0.05 in either region, and no cortex HPO term or cerebellum KEGG pathway reaches 0.25 at all — treat results as exploratory, not significant findings.</p>
+    <p class="hint">The CSVs contain all tested gene sets. The HPO tree and descendant tables use the exploratory threshold (adjusted P &lt; 0.25); adjusted P &lt; 0.05 defines statistical significance. Tables are ordered by absolute NES (strongest enrichment first). Enrichment provides gene-set context, not evidence that every member gene causes the associated phenotype.</p>
     <div class="hpo-layout">
       <section class="card" aria-label="HPO term browser">
         <h2>Choose an HPO term</h2>
@@ -83,7 +83,7 @@
     </section>
     <details class="methods">
       <summary>Data notes</summary>
-      <p>GSEA was run with fgsea on genes ranked by their final cross-species divergence score (maximum descriptive divergence across eligible cell classes), median-centered, separately per region. HPO gene sets derive from HPO genes-to-phenotype annotations; the hierarchy shown is the HPO is_a graph (release 2026-09-01) restricted to the terms retained at adjusted P &lt; 0.25 and their ancestors, so every branch leads to at least one term with served results. A term can appear under several parents (HPO is a directed acyclic graph). Benjamini–Hochberg correction was applied within each gene-set collection per region; divergence scores are not comparable between regions. The CSVs served here retain only rows with adjusted P &lt; 0.25 (the conventional GSEA exploratory threshold); full unfiltered result tables are available from the analysis pipeline outputs.</p>
+      <p>GSEA was run with fgsea using 100,000 preliminary permutations on genes ranked by their final cross-species divergence score (maximum descriptive divergence across eligible cell classes), median-centered, separately per region. The composite score uses raw z-RMSE / 2 and ranges from 0 to 4. HPO gene sets derive from HPO genes-to-phenotype annotations; the hierarchy shown is the HPO is_a graph (release 2026-09-01) restricted to terms with adjusted P &lt; 0.25 in either region and their ancestors. A term can appear under several parents (HPO is a directed acyclic graph). Benjamini–Hochberg correction was applied within each gene-set collection per region. Different developmental alignments limit direct cross-region interpretation. The downloadable CSVs contain full, unfiltered results, and regeneration_metadata.json records settings and input checksums.</p>
       <p><a href="data/GSEA_divergence_results/gsea_cortex_HPO.csv">Cortex HPO results CSV</a> · <a href="data/GSEA_divergence_results/gsea_cerebellum_HPO.csv">Cerebellum HPO results CSV</a> · <a href="data/GSEA_divergence_results/gsea_cortex_Reactome.csv">Cortex Reactome CSV</a> · <a href="data/GSEA_divergence_results/gsea_cerebellum_Reactome.csv">Cerebellum Reactome CSV</a> · <a href="data/GSEA_divergence_results/hpo-hierarchy.json">HPO hierarchy JSON</a></p>
     </details>
     <noscript>This page requires JavaScript and HTTP hosting to load the GSEA tables.</noscript>

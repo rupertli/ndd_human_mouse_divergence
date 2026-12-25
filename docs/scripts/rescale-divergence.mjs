@@ -5,7 +5,11 @@ import { parseCSV } from "./explorer-model.mjs";
 
 const root = fileURLToPath(new URL("../data/", import.meta.url));
 const enriched = process.argv.includes("--enriched");
-const regions = enriched ? {
+const primary = process.argv.includes("--primary");
+const regions = primary ? {
+  cerebrum: "NDD_human_mouse_cortical_enriched",
+  cerebellum: "NDD_cerebellum_four_phase_descriptive",
+} : enriched ? {
   cerebrum: "NDD_human_mouse_cortical_enriched",
   sensitivity: "NDD_human_mouse_cortical_enriched_legacy",
 } : {
@@ -343,7 +347,7 @@ const rankings = {};
 for (const [region, folder] of Object.entries(regions)) {
   const directory = path.join(root, folder);
   const similarityPath = path.join(directory, "trajectory_similarity.csv");
-  const peakSpan = enriched && region === "cerebrum" ? 4 : 3;
+  const peakSpan = (enriched || primary) && region === "cerebrum" ? 4 : 3;
   const similarity = rescaleRows(await readCSV(similarityPath), peakSpan);
   const similarityColumns = Object.keys(similarity[0]);
   if (!similarityColumns.includes("z_rmse_raw")) {
@@ -367,7 +371,7 @@ for (const [region, folder] of Object.entries(regions)) {
   await writeCSV(rankingPath, ranking, Object.keys(oldRanking[0]));
 }
 
-if (!enriched) {
+if (!enriched && !primary) {
   const comparison = buildRegionalComparison(rankings);
   const comparisonDirectory = path.join(root, comparisonFolder);
   const comparisonPath = path.join(comparisonDirectory, "gene_region_rank_comparison.csv");

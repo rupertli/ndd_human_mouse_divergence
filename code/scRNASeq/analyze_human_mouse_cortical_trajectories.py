@@ -317,11 +317,8 @@ def main() -> None:
         ):
             if column in similarity:
                 similarity[column] = np.nan
-        similarity["descriptive_divergence_score"] = (
-            (1 - similarity["spearman_rho"].clip(-1, 1)) / 2
-            + similarity["z_rmse"]
-            + (1 - similarity["direction_agreement"])
-            + similarity["peak_phase_distance"] / max(len(phase_order) - 1, 1)
+        similarity["descriptive_divergence_score"] = core.calculate_descriptive_divergence_score(
+            similarity, len(phase_order),
         )
         similarity["difference_priority_score"] = similarity[
             "descriptive_divergence_score"
