@@ -194,13 +194,21 @@ theme detection, typography, cards, and accents. No R process, CDN, build step,
 or dynamic API is needed when serving it on GitHub Pages.
 
 `docs/data/BrainSpan_NDD` contains a 3,921-gene SysNDD/SFARI/DBD catalog and
-provenance, 524 samples, driver mappings, and 72 batched profile/network CSVs
-under `genes`, with up to 100 available genes per batch. The initial
-export includes 3,597 expression profiles, 5,328 activity profiles, and 56,740
+provenance, 391 samples, driver mappings, and 72 batched profile/network CSVs
+under `genes`, with up to 100 available genes per batch. The current RDS
+export includes 3,597 expression profiles, 2,302 activity profiles, and 45,233
 network edges. Expression and activity values are copied without normalization
 and joined to metadata by sample ID. Missing values are blank, not zero.
 Both network endpoint symbols must be in the NDD/ASD union; non-NDD targets
 from the original Shiny app are intentionally excluded.
+The source is `all_cortex.RDS`, including 362 cerebral cortical samples and
+29 cerebellar-cortex (CBC) samples. Driver mappings derive from the RDS activity
+IDs. TF/SIG network sources receive matching suffixes; neither activity nor
+network values are copied from the old database. Missing drivers (for example,
+KDM5C) remain unavailable, even when expression exists.
+`source.csv` records the source filename, sample scope, and metadata provenance.
+The network's upstream construction scope is not established by its filename;
+region filters do not refit networks.
 
 The browser loads the catalog and metadata once, then fetches the selected
 gene's profile/network batch and caches it for the session. Selecting another
@@ -235,20 +243,27 @@ Sparse groups have no smooth; non-estimable confidence bands are omitted.
 To regenerate, install `DBI` and `RSQLite` in R, then run from the repository root:
 
 ```powershell
-Rscript docs\scripts\build-brainspan-data.R
+Rscript docs\scripts\build-brainspan-rds-data.R
+Rscript tests\brainspan-rds.test.R
 node --test tests\brainspan.test.mjs
 ```
 
 Default inputs are the sibling workspace's
-`brainspan-dev\brainspan-dev\extdata\brainspan.db` and
+`brainspan-dev\brainspan-dev\extdata\all_cortex.RDS`,
+`brainspan-dev\brainspan-dev\extdata\brainspan.db`, and
 `scRNASeq\ndd_gene_provenance.csv`.
+The SQLite database is a read-only metadata reference, supplying Days,
+age_group, structure_group1, and structure_group2 by sample ID. The exporter
+first verifies matching donor, age, gender, region acronym, and region name
+against the RDS; missing or conflicting samples stop generation.
 The shared gene list is alongside the provenance file at `scRNASeq\ndd_genes.txt`.
 The four-phase cerebellar script in `code\scRNASeq` defaults to this workspace
 gene list; pass `--gene-file` explicitly when using another directory layout.
 For another checkout, pass explicit source paths:
 
 ```powershell
-Rscript docs\scripts\build-brainspan-data.R 'C:\data\brainspan.db' 'C:\data\ndd_gene_provenance.csv'
+Rscript docs\scripts\build-brainspan-rds-data.R 'C:\data\all_cortex.RDS' 'C:\data\ndd_gene_provenance.csv' 'C:\data\brainspan.db'
+Rscript tests\brainspan-rds.test.R 'C:\data\all_cortex.RDS'
 ```
 
 The exporter removes obsolete generated per-gene/batch CSVs after writing the
@@ -256,6 +271,10 @@ new batches and catalog. The database is opened read-only. The source files are 
 not deployment; commit the generated CSVs along with the page and scripts.
 Tests check every shard's NDD membership, driver mapping, sample IDs, availability
 counts, missing-value handling, filtering, smoothing, and download CSV escaping.
+The R test additionally compares every exported profile value and network edge
+with the RDS. The older `build-brainspan-data.R` remains a legacy SQLite exporter;
+running it replaces the current dataset with the older source and should not be
+used to regenerate the RDS-based release.
 
 ### Data preparation and validation
 

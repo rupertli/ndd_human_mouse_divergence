@@ -42,7 +42,8 @@ test("region presets select exactly the 11 requested cortical structures or CBC/
   const cortex = ["DFC", "VFC", "OFC", "MFC", "M1C", "S1C", "A1C", "V1C", "IPC", "ITC", "STC"];
   assert.deepEqual([...new Set(selected("Cerebral Cortex").map(p => p.structure_acronym))].sort(), cortex.sort());
   assert.equal(selected("Cerebral Cortex").length, samples.filter(p => cortex.includes(p.structure_acronym)).length);
-  assert.deepEqual([...new Set(selected("Cerebellum").map(p => p.structure_acronym))].sort(), ["CB", "CBC"]);
+  assert.deepEqual([...new Set(selected("Cerebellum").map(p => p.structure_acronym))].sort(),
+    [...new Set(samples.filter(p => ["CB", "CBC"].includes(p.structure_acronym)).map(p => p.structure_acronym))].sort());
   assert.equal(selected("Cerebellum").length, samples.filter(p => ["CB", "CBC"].includes(p.structure_acronym)).length);
   assert.equal(selected("All").length, samples.length);
   assert.throws(() => regionStructures("Unknown"), /Unknown brain region/);

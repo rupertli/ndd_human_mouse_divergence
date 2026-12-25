@@ -1,0 +1,2 @@
+"source_file","sample_count","cerebral_samples","cerebellar_cortex_samples","metadata_reference","metadata_fields_from_reference","network_scope"
+"all_cortex.RDS",391,362,29,"brainspan.db","Days|age_group|structure_group1|structure_group2","Supplied RDS networks; no region-specific refitting"
