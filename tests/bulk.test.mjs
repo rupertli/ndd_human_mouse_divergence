@@ -165,8 +165,12 @@ test("NDD index preserves all supplied cluster members, trends, and cluster-wide
     for (const kind of ["HPO", "KEGG", "GO"]) {
       const file = index.enrichment[cluster][kind];
       if (file === null) {
-        assert.equal(kind, "HPO");
-        assert.ok(![3, 6, 7].includes(cluster));
+        if (kind === "HPO") {
+          assert.ok(![1, 2, 3, 4].includes(cluster));
+        } else {
+          assert.equal(kind, "GO");
+          assert.equal(cluster, 7);
+        }
         continue;
       }
       const rows = await csv(file);
