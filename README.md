@@ -3,7 +3,7 @@ Human and mouse NDD genes divergence analysis
 
 ## Static explorer
 
-The entry point is [docs/index.html](docs/index.html). It uses plain
+The entry point is https://rupertli.github.io/ndd_human_mouse_divergence/. It uses plain
 HTML, CSS, JavaScript modules, and local data; there are no CDN dependencies
 or application build steps. Serve it over HTTP rather than opening a file URL.
 For example, from the repository root:
